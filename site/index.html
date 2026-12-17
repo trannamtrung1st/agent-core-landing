@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <title>Agent Core — An AI team for the way you work</title>
+  <meta name="description" content="Create AI teammates in chat and put them to work in the tools you already use. From customer replies to daily reports, Agent Core keeps work moving around the clock.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./landing/page.css">
+  <script src="./landing/page.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2">
+      <ellipse cx="18" cy="18" rx="7.5" ry="16" transform="rotate(42 18 18)"/>
+      <ellipse cx="18" cy="18" rx="7.5" ry="16" transform="rotate(102 18 18)"/>
+      <ellipse cx="18" cy="18" rx="7.5" ry="16" transform="rotate(162 18 18)"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7 4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 3v-4a4 4 0 0 1-1-3V8a4 4 0 0 1 4-4Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v1"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 18h10m5 0h3"/><circle cx="10" cy="6" r="2.5"/><circle cx="16" cy="18" r="2.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.7-5"/></symbol>
+    <symbol id="report" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="flow" viewBox="0 0 24 24"><rect x="2" y="3" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M6 9v6a3 3 0 0 0 3 3h5M10 6h5a3 3 0 0 1 3 3v2m-3-3 3 3 3-3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="parcel" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="exam" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></symbol>
+    <symbol id="browser" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="17" rx="3"/><path d="M2 9h20M6 6h.1M9 6h.1M12 13l5 2-2 1-1 2Z"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7a3 3 0 0 1 3-3h5l3 3h6a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3ZM2 10h20"/></symbol>
+    <symbol id="spaces" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><path d="M11 10a6 6 0 1 1 4 4l-3 3H9v3H6v2H2v-4Z"/><circle cx="17" cy="7" r="1"/></symbol>
+    <symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M5 8h14m-1 0v3a6 6 0 0 1-12 0V8m6 9v4"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .5 6"/></symbol>
+    <symbol id="mug" viewBox="0 0 24 24"><path d="M17 7h2a3.5 3.5 0 0 1 0 7h-2"/><path fill="currentColor" d="M3 5h14v10a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#overview">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#mark"/></svg>Agent Core</a>
+      <button class="menu" type="button" aria-label="Page menu" aria-expanded="false" aria-controls="sections">
+        <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+      </button>
+      <nav id="sections" aria-label="Main">
+        <a href="#overview">Overview</a>
+        <a href="#conversation">How it works</a>
+        <a href="#story">Scenarios</a>
+        <a href="#always-on">Automation</a>
+        <a href="#uses">Memory</a>
+        <a href="#approval">Approvals</a>
+        <a href="#admin">Admin</a>
+        <a href="#access">Enterprise</a>
+      </nav>
+      <a class="open" href="#story">See use cases <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section id="overview" class="wrap hero" aria-labelledby="promise">
+      <div class="intro">
+        <h1 id="promise">An AI team for<br><em>the way you work.</em></h1>
+        <p>Create agents in chat. They handle new requests in your apps and ask for approval when needed.</p>
+        <div class="actions">
+          <a class="primary" href="#conversation">See how it works <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="demo" type="button" hidden aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg>Play demo
+          </button>
+        </div>
+      </div>
+
+      <div class="art">
+        <svg class="signal" viewBox="-360 -360 720 720" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="light">
+              <stop stop-color="#357eff" stop-opacity=".36"/>
+              <stop offset=".64" stop-color="#2463ff" stop-opacity=".19"/>
+              <stop offset="1" stop-color="#174cfc" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="thread" x1="0" y1="0" x2="1" y2=".35">
+              <stop stop-color="#2952ea"/><stop offset=".24" stop-color="#89daff"/>
+              <stop offset=".46" stop-color="#437cff"/><stop offset=".72" stop-color="#827bff"/>
+              <stop offset="1" stop-color="#baeaff"/>
+            </linearGradient>
+            <linearGradient id="stream">
+              <stop offset=".19" stop-color="#4585ff" stop-opacity="0"/><stop offset=".45" stop-color="#4687ff"/>
+              <stop offset=".85" stop-color="#837aff"/><stop offset="1" stop-color="#5b82ff" stop-opacity="0"/>
+            </linearGradient>
+            <path id="ring" d="M-253 0C-253-152-94-292 56-240S302-65 237 80 64 294-94 229-253 129-253 0Z"/>
+            <g id="loops">
+              <use href="#ring"/><use href="#ring" transform="rotate(6)"/><use href="#ring" transform="rotate(12)"/>
+              <use href="#ring" transform="rotate(18)"/><use href="#ring" transform="rotate(24)"/>
+            </g>
+          </defs>
+          <circle r="356" fill="url(#light)"/>
+          <g class="still" stroke="url(#thread)">
+            <use href="#loops"/><use href="#loops" transform="rotate(30)"/><use href="#loops" transform="rotate(60)"/>
+            <use href="#loops" transform="rotate(90)"/><use href="#loops" transform="rotate(120)"/>
+            <use href="#loops" transform="rotate(150)"/><use href="#loops" transform="rotate(180)"/>
+            <use href="#loops" transform="rotate(210)"/><use href="#loops" transform="rotate(240)"/>
+          </g>
+          <g stroke="url(#stream)"><g id="ripples"></g></g>
+          <g class="field"></g>
+        </svg>
+        <button class="motion round" type="button" aria-label="Pause animation" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+        </button>
+      </div>
+
+      <nav class="chapters" aria-label="Explore Agent Core">
+        <a href="#conversation"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Ask Agent Core</a>
+        <a href="#story"><svg class="icon" aria-hidden="true"><use href="#people"/></svg>Scenarios</a>
+        <a href="#workflows"><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Workflows</a>
+        <a href="#always-on"><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Workflows</a>
+        <a href="#admin"><svg class="icon" aria-hidden="true"><use href="#settings"/></svg>Admin tools</a>
+      </nav>
+    </section>
+
+    <section id="conversation" class="wrap split" aria-labelledby="chat-title">
+      <div class="lead">
+        <h2 id="chat-title">Start with <em>a conversation.</em></h2>
+        <p>Ask Agent Core to turn meeting notes into tasks or create an agent for a job you do every day.</p>
+        <blockquote>“Can you check new orders for me every morning?”</blockquote>
+      </div>
+      <a class="screen" href="./landing/screens/chat.png" aria-label="View Chat full screen">
+        <img src="./landing/screens/chat.png" width="2880" height="1800" loading="lazy"
+          alt="Chat with the agent picker open to Agent Core, Quinn, and Maya, and a request to turn morning order checks into a workflow.">
+        <span>View Chat full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+      </a>
+    </section>
+
+    <section id="story" aria-label="Scenarios">
+      <div class="wrap">
+        <div class="story-bar">
+          <fieldset class="scenarios">
+            <legend>Choose a scenario</legend>
+            <label><input type="radio" name="scenario" value="orders" checked><svg class="icon" aria-hidden="true"><use href="#parcel"/></svg><span>Order desk</span><span class="short" aria-hidden="true">Orders</span></label>
+            <label><input type="radio" name="scenario" value="personal"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg><span>Personal assistant</span><span class="short" aria-hidden="true">Assistant</span></label>
+            <label><input type="radio" name="scenario" value="examiner"><svg class="icon" aria-hidden="true"><use href="#exam"/></svg><span>Examiner</span></label>
+            <label><input type="radio" name="scenario" value="ideas"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span>More ideas</span><span class="short" aria-hidden="true">More</span></label>
+          </fieldset>
+          <button class="play-story" type="button" hidden aria-label="Play scenario" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Play scenario</span>
+          </button>
+        </div>
+        <ul class="ideas" aria-label="More ways to use Agent Core">
+          <li tabindex="0"><span>Compare flights</span></li>
+          <li tabindex="0"><span>Track expenses</span></li>
+          <li tabindex="0"><span>Transcribe interviews</span></li>
+          <li tabindex="0"><span>Plan campaigns</span></li>
+          <li tabindex="0"><span>Find homes</span></li>
+          <li tabindex="0"><span>Plan meals</span></li>
+          <li tabindex="0"><span>Test software</span></li>
+          <li tabindex="0"><span>Summarize research</span></li>
+          <li tabindex="0"><span>Book meetings</span></li>
+          <li tabindex="0"><span>Watch prices</span></li>
+        </ul>
+        <h2 id="story-title" class="scene" aria-live="polite" aria-atomic="true">
+          <span data-case="orders">A sold-out mug. <em>Two ways to help.</em></span>
+          <span data-case="personal">An 8 AM brief. <em>A better 9 AM call.</em></span>
+          <span data-case="examiner">Practice exams, <em>one student at a time.</em></span>
+        </h2>
+        <ol class="timeline">
+          <li>
+            <div class="copy" id="agent">
+              <span class="number" aria-hidden="true">01</span>
+              <div data-case="orders">
+                <h3>Meet Quinn.</h3>
+                <p>Create a stock checker in chat and give Quinn access to your inventory.</p>
+              </div>
+              <div data-case="personal">
+                <h3>Meet June.</h3>
+                <p>Create a personal assistant for your morning calls. Choose which notes June can read.</p>
+              </div>
+              <div data-case="examiner">
+                <h3>Meet Alex.</h3>
+                <p>Give Alex your marking guide. Students can return to the same examiner all term.</p>
+              </div>
+            </div>
+            <figure data-case="orders">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>New agent <small>Example chat</small></figcaption>
+              <div class="messages">
+                <p class="bubble">Create an agent named Quinn to check stock.</p>
+                <p class="agent">Agent Core</p>
+                <p>Should Quinn look up restock dates, too?</p>
+              </div>
+            </figure>
+            <figure data-case="personal">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>New assistant <small>Example chat</small></figcaption>
+              <div class="messages">
+                <p class="bubble">Brief me before every client call.</p>
+                <p class="agent">Agent Core</p>
+                <p>I’ll set up June. Should she start with last week’s promises?</p>
+              </div>
+            </figure>
+            <figure data-case="examiner">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>New examiner <small>Example chat</small></figcaption>
+              <div class="messages">
+                <p class="bubble">Create Alex, a practice examiner. Let students answer aloud.</p>
+                <p class="agent">Agent Core</p>
+                <p>One question at a time. Save feedback until the end?</p>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <div class="copy" id="team">
+              <span class="number" aria-hidden="true">02</span>
+              <div data-case="orders">
+                <h3>Give Quinn a teammate.</h3>
+                <p>Pair Quinn with Maya from customer support. Now every reply reflects what you can actually ship.</p>
+              </div>
+              <div data-case="personal">
+                <h3>Teach June your routine.</h3>
+                <p>Connect your calendar. Add Kit, a research agent who checks project files for updates.</p>
+              </div>
+              <div data-case="examiner">
+                <h3>A familiar voice.</h3>
+                <p>Alex leads each test in private. Jo, a second agent, checks answers against your marking guide.</p>
+              </div>
+            </div>
+            <figure data-case="orders">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#people"/></svg>Order desk <small>Example team</small></figcaption>
+              <div class="messages">
+                <p class="agent"><svg class="icon" aria-hidden="true"><use href="#parcel"/></svg>Quinn · Inventory</p>
+                <p>Checks what’s in stock and when more will arrive.</p>
+                <p class="agent"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Maya · Customer support</p>
+                <p>Turns those dates into delivery options.</p>
+              </div>
+            </figure>
+            <figure data-case="personal">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#people"/></svg>Morning prep <small>Example team</small></figcaption>
+              <div class="messages">
+                <p class="agent"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>June · Personal assistant</p>
+                <p>Finds open questions from your last call.</p>
+                <p class="agent"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Kit · Research</p>
+                <p>Checks for answers in the latest project files.</p>
+              </div>
+            </figure>
+            <figure data-case="examiner">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#people"/></svg>Practice test <small>Example exchange</small></figcaption>
+              <div class="messages">
+                <p class="agent"><svg class="icon" aria-hidden="true"><use href="#exam"/></svg>Alex · Examiner</p>
+                <p>A $50 jacket is 20% off. What do you save and pay?</p>
+                <p class="agent"><svg class="icon" aria-hidden="true"><use href="#mic"/></svg>Student</p>
+                <p>20% is one fifth of $50. I save $10.</p>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <div class="copy" id="workflows">
+              <span class="number" aria-hidden="true">03</span>
+              <div data-case="orders">
+                <h3>Set up the handoff.</h3>
+                <p>Describe your process once. Every new order starts the workflow in your store.</p>
+              </div>
+              <div data-case="personal">
+                <h3>Schedule the brief.</h3>
+                <p>Set a weekday workflow so June gathers Kit’s updates before your first call.</p>
+              </div>
+              <div data-case="examiner">
+                <h3>A test at their pace.</h3>
+                <p>Opening a practice test starts the workflow. Alex listens, then passes each answer to Jo.</p>
+              </div>
+            </div>
+            <figure data-case="orders">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Order updates <small>Example workflow</small></figcaption>
+              <div class="messages">
+                <ol class="evidence">
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>A new order arrives</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Quinn checks stock</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Maya drafts a reply</li>
+                  <li class="pending"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>You approve before sending</li>
+                </ol>
+              </div>
+            </figure>
+            <figure data-case="personal">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Daily brief <small>Example workflow</small></figcaption>
+              <div class="messages">
+                <ol class="evidence">
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>8 AM · June checks your calendar</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Kit reads the latest files</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>June prepares your brief</li>
+                  <li class="pending"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>You choose what to share</li>
+                </ol>
+              </div>
+            </figure>
+            <figure data-case="examiner">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Exam day <small>Example workflow</small></figcaption>
+              <div class="messages">
+                <ol class="evidence">
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>A student starts the test</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Alex asks and listens</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Jo scores each answer using your guide</li>
+                  <li class="pending"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>You review the report</li>
+                </ol>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <div class="copy" id="result">
+              <span class="number" aria-hidden="true">04</span>
+              <div data-case="orders">
+                <h3>Get ahead of a delay.</h3>
+                <p>Blue mugs are sold out. Maya finds two options for Sam’s order.</p>
+              </div>
+              <div data-case="personal">
+                <h3>Know what to ask.</h3>
+                <p>June finds the launch date you promised Morgan and the one decision you still need.</p>
+              </div>
+              <div data-case="examiner">
+                <h3>See how Jo scored it.</h3>
+                <p>Jo shows where the student earned credit and what to practice next.</p>
+              </div>
+            </div>
+            <figure data-case="orders">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#report"/></svg>Order #1042 <small>Example result</small></figcaption>
+              <div class="messages">
+                <p class="agent">Quinn · Inventory</p>
+                <p class="mugs"><svg class="icon" aria-hidden="true"><use href="#mug"/></svg>Blue mugs return Friday.</p>
+                <p class="mugs"><svg class="icon" aria-hidden="true"><use href="#mug"/></svg>White mugs can ship today.</p>
+                <p>Maya has a draft ready for Sam.</p>
+              </div>
+            </figure>
+            <figure data-case="personal">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#report"/></svg>9 AM · Client call <small>Example brief</small></figcaption>
+              <div class="messages">
+                <p class="agent">Launch confirmed</p>
+                <p><time datetime="06-12">June <b>12</b></time>See page 3 of the revised launch plan.</p>
+                <p class="agent">Ask Morgan</p>
+                <p>Who approves the homepage copy by Friday?</p>
+              </div>
+            </figure>
+            <figure data-case="examiner">
+              <figcaption><svg class="icon" aria-hidden="true"><use href="#report"/></svg>Question 1 <small>Example report</small></figcaption>
+              <div class="messages">
+                <p class="agent"><span aria-hidden="true" class="score"></span>Suggested score · 2 out of 3</p>
+                <p>Correct fraction and $10 saving.</p>
+                <p class="agent">Next step</p>
+                <p>Subtract $10 from $50 to find the final price.</p>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="always-on" class="wrap" aria-labelledby="always-title">
+      <div class="lead">
+        <h2 id="always-title">Always on, <em>even after hours.</em></h2>
+        <p>Start a workflow on a schedule or when an order or email arrives. Your team keeps working after you close Chat.</p>
+      </div>
+      <img class="horizon" src="./landing/overnight.webp" width="2172" height="724" alt="" loading="lazy">
+      <ol class="overnight" data-case="orders" aria-label="Example overnight activity">
+        <li>
+          <time datetime="22:15">10:15 PM</time>
+          <h3>A new order arrives</h3>
+          <p>Quinn flags a shortage.</p>
+        </li>
+        <li>
+          <time datetime="23:30">11:30 PM</time>
+          <h3>Sam asks about delivery</h3>
+          <p>Maya drafts a reply for you.</p>
+        </li>
+        <li>
+          <time datetime="07:00">7:00 AM</time>
+          <h3>Your restock list is ready</h3>
+          <p>Start the day with a supplier call.</p>
+        </li>
+      </ol>
+      <ol class="overnight" data-case="personal" aria-label="Example meeting preparation">
+        <li>
+          <time datetime="20:15">8:15 PM</time>
+          <h3>Morgan sends an update</h3>
+          <p>June adds the email to your brief.</p>
+        </li>
+        <li>
+          <time datetime="08:00">8:00 AM</time>
+          <h3>June checks your calendar</h3>
+          <p>Kit finds the revised launch plan.</p>
+        </li>
+        <li>
+          <time datetime="08:30">8:30 AM</time>
+          <h3>Your brief is waiting</h3>
+          <p>Choose what to share with Morgan.</p>
+        </li>
+      </ol>
+      <ol class="overnight" data-case="examiner" aria-label="Example practice sessions">
+        <li>
+          <time datetime="19:00">7:00 PM</time>
+          <h3>Practice starts after class</h3>
+          <p>Alex asks the first question.</p>
+        </li>
+        <li>
+          <time datetime="19:25">7:25 PM</time>
+          <h3>Jo reviews the answers</h3>
+          <p>A private report awaits your approval.</p>
+        </li>
+        <li>
+          <time datetime="07:30">7:30 AM</time>
+          <h3>Plan today’s lesson</h3>
+          <p>See where students need more help.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="uses" class="wrap" aria-labelledby="use-title">
+      <div class="lead">
+        <h2 id="use-title">A team that <em>learns from you.</em></h2>
+        <p>Each agent has its own memory. It learns from your decisions and applies your feedback automatically, even in a new chat.</p>
+      </div>
+      <div class="roles">
+        <details open>
+          <summary><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email and follow-ups</summary>
+          <div data-case="orders">
+            <blockquote>“Offer the fastest shipping option first.”</blockquote>
+            <p>Next time an item sells out, Maya leads with what can ship today.</p>
+          </div>
+          <div data-case="personal">
+            <blockquote>“End client emails with one clear question.”</blockquote>
+            <p>June asks Morgan, “Who can approve the homepage copy?”</p>
+          </div>
+          <div data-case="examiner">
+            <blockquote>“Start with what the student got right.”</blockquote>
+            <p>Alex gives credit for the $10 saving before explaining the final price.</p>
+          </div>
+        </details>
+        <details>
+          <summary><svg class="icon" aria-hidden="true"><use href="#chart"/></svg>Reports and spreadsheets</summary>
+          <blockquote>“I always compare sales by region.”</blockquote>
+          <p>Your next spreadsheet groups sales by region and highlights the biggest changes.</p>
+        </details>
+        <details>
+          <summary><svg class="icon" aria-hidden="true"><use href="#browser"/></svg>Browser and computer tasks</summary>
+          <blockquote>“Late deliveries are my first priority.”</blockquote>
+          <p>On the next supplier check, your agent looks for overdue orders first. Take over the browser for private steps.</p>
+        </details>
+        <details>
+          <summary><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Software projects</summary>
+          <blockquote>“Checkout failed on mobile last time.”</blockquote>
+          <p>Your agent builds the next version in its own sandbox and tests mobile checkout first.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="approval" class="wrap split" aria-labelledby="approval-title">
+      <div class="lead">
+        <h2 id="approval-title">Step in <em>when it counts.</em></h2>
+        <p data-case="orders">Choose which emails need a review. Maya waits for your approval before replying to Sam.</p>
+        <p data-case="personal">Your brief stays private. Choose which points June can email to your client.</p>
+        <p data-case="examiner">Check the score against the student’s answer. You decide the final mark and when to share it.</p>
+        <p class="voice"><svg class="icon" aria-hidden="true"><use href="#mic"/></svg>Talk it over in voice chat.</p>
+      </div>
+      <figure data-case="orders">
+        <figcaption><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Order #1042 <small>Example approval</small></figcaption>
+        <div class="messages">
+          <p class="agent">Maya · Customer support</p>
+          <h3>Send this reply to Sam?</h3>
+          <p>“Hi Sam, we can ship a white mug today or the blue one on Friday. Which would you prefer?”</p>
+          <p class="pending"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Waiting for your approval</p>
+        </div>
+      </figure>
+      <figure data-case="personal">
+        <figcaption><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Call agenda <small>Example approval</small></figcaption>
+        <div class="messages">
+          <p class="agent">June · Personal assistant</p>
+          <h3>Send this to Morgan?</h3>
+          <p>“Hi Morgan, can we confirm who approves the homepage copy before our June 12 launch?”</p>
+          <p class="pending"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Waiting for your approval</p>
+        </div>
+      </figure>
+      <figure data-case="examiner">
+        <figcaption><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Practice report <small>Example approval</small></figcaption>
+        <div class="messages">
+          <p class="agent">Question 1 · 2 out of 3</p>
+          <h3>Share this feedback?</h3>
+          <p>“You found the $10 discount. Subtract it from $50 and you’ll get the final price of $40.”</p>
+          <p class="pending"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Waiting for teacher approval</p>
+        </div>
+      </figure>
+    </section>
+
+    <section id="admin" aria-labelledby="admin-title">
+      <div class="wrap">
+        <div class="lead">
+          <h2 id="admin-title">Run your team <em>from one place.</em></h2>
+          <p>Set roles, share resources, and fine-tune workflows in Admin.</p>
+        </div>
+        <fieldset class="gallery">
+          <legend>Explore Admin</legend>
+          <label><input type="radio" name="view" value="profile" checked><svg class="icon" aria-hidden="true"><use href="#settings"/></svg><span>Agent settings</span><span class="short" aria-hidden="true">Settings</span></label>
+          <div class="preview">
+            <p>Set Maya’s goals, write instructions, and choose her skills and teammates.</p>
+            <a class="screen" href="./landing/screens/profile.png" aria-label="View full screen — Identity and goals">
+              <img src="./landing/screens/profile.png" width="2880" height="1800" loading="lazy"
+                alt="Maya’s editable name, support role, description, tone, and goal in Agent settings.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <a class="screen" href="./landing/screens/instructions.png" aria-label="View full screen — Instructions" hidden>
+              <img src="./landing/screens/instructions.png" width="2880" height="1800" loading="lazy"
+                alt="Maya’s instructions ask her to offer shipping options and wait for approval before sending a reply.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <a class="screen" href="./landing/screens/skills.png" aria-label="View full screen — Skills" hidden>
+              <img src="./landing/screens/skills.png" width="2880" height="1800" loading="lazy"
+                alt="Maya’s enabled skills include order handoffs, return eligibility checks, and delivery updates.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <a class="screen" href="./landing/screens/team.png" aria-label="View full screen — Cooperation" hidden>
+              <img src="./landing/screens/team.png" width="2880" height="1800" loading="lazy"
+                alt="Maya can receive messages from teammates and accept two tasks at a time.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <label><input type="radio" name="view" value="resources"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Resources</label>
+          <div class="preview">
+            <p>Share a file or folder from your library. Update it once for everyone who uses it.</p>
+            <a class="screen" href="./landing/screens/library.png" aria-label="View full screen — Resource library">
+              <img src="./landing/screens/library.png" width="2880" height="1800" loading="lazy"
+                alt="The shared resource library contains a delivery policy, a product catalog, reply guidelines, and folders for each team.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <a class="screen" href="./landing/screens/sharing.png" aria-label="View full screen — Sharing and access" hidden>
+              <img src="./landing/screens/sharing.png" width="2880" height="1800" loading="lazy"
+                alt="Maya and Quinn have read access to the Order desk folder, including files added later.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <label><input type="radio" name="view" value="spaces"><svg class="icon" aria-hidden="true"><use href="#spaces"/></svg>Spaces</label>
+          <div class="preview">
+            <p>Maya drafts replies in Customer care and flags delays in Fulfillment. Each Space has its own rules and files.</p>
+            <a class="screen" href="./landing/screens/spaces.png" aria-label="View full screen — Spaces">
+              <img src="./landing/screens/spaces.png" width="2880" height="1800" loading="lazy"
+                alt="Maya’s memberships show different responsibilities in Customer care, Fulfillment, and Returns.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <label><input type="radio" name="view" value="credentials"><svg class="icon" aria-hidden="true"><use href="#key"/></svg>Credentials</label>
+          <div class="preview">
+            <p>Store passwords and keys outside Chat. Choose which accounts each agent can use in each Space.</p>
+            <a class="screen" href="./landing/screens/credentials.png" aria-label="View full screen — Credentials">
+              <img src="./landing/screens/credentials.png" width="2880" height="1800" loading="lazy"
+                alt="The organization’s Credentials page lists the supplier account and provider keys by name and status, with their values hidden.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <a class="screen" href="./landing/screens/secrets.png" aria-label="View full screen — Credentials and secrets" hidden>
+              <img src="./landing/screens/secrets.png" width="2880" height="1800" loading="lazy"
+                alt="Maya’s approved access to the supplier portal and order tracking token in the Customer care Space.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <label><input type="radio" name="view" value="providers"><svg class="icon" aria-hidden="true"><use href="#plug"/></svg>AI providers</label>
+          <div class="preview">
+            <p>Connect OpenAI, Anthropic, Google Gemini, or another provider with your own API keys (BYOK).</p>
+            <a class="screen" href="./landing/screens/providers.png" aria-label="View full screen — AI providers">
+              <img src="./landing/screens/providers.png" width="2880" height="1800" loading="lazy"
+                alt="Connections to Google Gemini, Anthropic, and OpenAI for product research, writing, and customer support.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <a class="screen" href="./landing/screens/connect-provider.png" aria-label="View full screen — Connect a provider" hidden>
+              <img src="./landing/screens/connect-provider.png" width="2880" height="1800" loading="lazy"
+                alt="Provider choices include OpenAI, Anthropic, Google Gemini, OpenRouter, and a custom compatible endpoint.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <label><input type="radio" name="view" value="workflow"><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Workflows</label>
+          <div class="preview">
+            <p>Change who takes the next step, add an approval, and test the workflow before it goes live.</p>
+            <a class="screen" href="./landing/screens/workflow.png" aria-label="View full screen — Workflow editor">
+              <img src="./landing/screens/workflow.png" width="2880" height="1800" loading="lazy"
+                alt="The workflow editor connects a new order to a stock check, a reply draft, human sign-off, and separate outcomes for approval or further attention.">
+              <span>View full screen <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+        </fieldset>
+        <template id="preview-controls">
+          <div class="preview-controls controls">
+            <strong aria-live="polite"></strong>
+            <button type="button" class="round" aria-label="Previous view"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="position"></span>
+            <button type="button" class="round" aria-label="Next view"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <section id="access" class="wrap split" aria-labelledby="access-title">
+      <h2 id="access-title">Your tools. <em>Your rules.</em></h2>
+      <div class="rules">
+        <h3><svg class="icon" aria-hidden="true"><use href="#key"/></svg>Identity and access management (IAM)</h3>
+        <p>Give people and agents access by role. Support can check deliveries while billing stays private.</p>
+        <h3><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Security and accountability</h3>
+        <p>See who requested a change, who approved it, and what happened next.</p>
+        <h3><svg class="icon" aria-hidden="true"><use href="#flow"/></svg>Workflows across your apps</h3>
+        <p>Start a stock check from a support ticket and send the answer back to your help desk.</p>
+        <h3><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Chat built into your product</h3>
+        <p>Use the Agent Core SDK to embed chat in your app so customers can check orders without leaving it.</p>
+      </div>
+    </section>
+
+    <section id="start" aria-labelledby="start-title">
+      <svg class="echo" viewBox="-360 -210 720 420" preserveAspectRatio="none" fill="none" stroke="url(#thread)" aria-hidden="true"><use href="#ripples"/></svg>
+      <div class="wrap">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <h2 id="start-title">What will you <em>hand off first?</em></h2>
+        <p>Give Agent Core one task from tomorrow’s to-do list.</p>
+        <a class="primary" href="#story">See a team in action <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#mark"/></svg>Agent Core</a>
+    <a href="#overview">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog class="tour" aria-label="Scenario demo">
+    <div class="player">
+      <div class="player-bar">
+        <div class="picker">
+          <svg class="icon" aria-hidden="true"><use/></svg>
+          <select aria-label="Demo scenario"></select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </div>
+        <button class="round" type="button" aria-label="Close demo" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="slide" tabindex="0" role="region" aria-label="Current step" aria-live="polite"></div>
+      <div class="progress" aria-hidden="true"></div>
+      <div class="player-bar">
+        <span class="step"></span>
+        <div class="controls">
+          <button class="round" type="button" aria-label="Previous step"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round" type="button" aria-label="Pause demo"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+          <button class="round" type="button" aria-label="Next step"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viewer" aria-label="Product preview">
+    <div class="player-bar">
+      <div class="controls">
+        <button type="button" class="round" aria-label="Previous screenshot"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <span class="position" aria-live="polite"></span>
+        <button type="button" class="round" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="controls">
+        <button type="button" class="zoom">Zoom in</button>
+        <button type="button" class="round" aria-label="Close preview" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="viewport" tabindex="0" role="region" aria-label="Screenshot"></div>
+    <div class="screen-info" aria-hidden="true">
+      <strong></strong>
+      <p></p>
+    </div>
+  </dialog>
+</body>
+</html>
