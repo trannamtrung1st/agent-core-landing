@@ -281,6 +281,7 @@ test('scenario playback fits a small phone in either orientation', async ({ page
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('./#story');
+  await page.evaluate(() => document.fonts.ready);
   const launch = page.getByRole('button', { name: 'Play scenario' });
   await expect(launch).toBeInViewport();
   await launch.click();

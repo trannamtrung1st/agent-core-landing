@@ -910,13 +910,16 @@ html:has(dialog[open]) { overflow: hidden; }
     border-radius: 8px;
     margin-bottom: 10px;
   }
-  .slide .messages { padding-block: 8px; font-size: .9375rem; line-height: 1.4; }
+  .slide .messages { padding-block: 6px; font-size: .9375rem; line-height: 1.4; }
+  .slide .messages .agent { margin-bottom: 6px; }
+  .slide .messages time { padding: 4px 8px; }
+  .slide .messages time b { font-size: 1.125rem; }
   .slide .messages h3 { margin-block: 8px; font-size: 1.1875rem; }
   .slide .messages p.pending { font-size: .9375rem; margin-top: 10px; }
   .slide .bubble { padding: 10px 14px; }
   .slide figcaption { display: none; }
   .slide .evidence li { padding-block: 6px; }
-  .slide .messages p + .agent { margin-top: 12px; }
+  .slide .messages p + .agent { margin-top: 10px; }
 }
 @media (max-width: 390px) {
   .picker select { padding-left: 12px; padding-right: 36px; }
